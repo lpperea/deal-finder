@@ -5,45 +5,51 @@
    "note": "En PcComponentes no hay portátiles de 16 GB/512 GB por 400 € o menos vendidos por PcComponentes (todos son de vendedores externos). Amazon.es y El Corte Inglés no se revisaron ese día.",
    "deals": [
     {
-     "model": "HP 430 G5",
-     "cpu": "Intel Core i5-8250U",
-     "screen": "13,3\" Full HD",
-     "os": "Windows 11",
+     "name": "HP 430 G5",
      "condition": "Reacondicionado, estado Bueno",
      "warranty": "garantía legal",
      "store": "MediaMarkt",
      "seller": "Microsystems PC (marketplace)",
      "url": "https://www.mediamarkt.es/es/product/_portatiles-hp-430-g5-133-intel-i5-8250u-16-gb-ram-256-gb-ssd-hd-graphics-windows-11-gris-157450706.html",
-     "ram_gb": 16,
-     "ssd_gb": 256,
+     "specs": {
+      "cpu": "Intel Core i5-8250U",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "13,3\" Full HD",
+      "os": "Windows 11"
+     },
      "price": 279.0
     },
     {
-     "model": "HP EliteBook 840 G5",
-     "cpu": "Intel Core i5-8250U",
-     "screen": "14\"",
-     "os": "Windows 11",
+     "name": "HP EliteBook 840 G5",
      "condition": "Reacondicionado, estado Bueno",
      "warranty": "garantía legal",
      "store": "MediaMarkt",
      "seller": "Refabz ES (marketplace)",
      "url": "https://www.mediamarkt.es/es/product/_portatil-hp-elitebook-840-g5-14-intel-core-i5-8250u-16-gb-ram-256-gb-ssd-uhd-620-windows-11-plata-167745437.html",
-     "ram_gb": 16,
-     "ssd_gb": 256,
+     "specs": {
+      "cpu": "Intel Core i5-8250U",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "14\"",
+      "os": "Windows 11"
+     },
      "price": 314.24
     },
     {
-     "model": "Lenovo ThinkPad T495s",
-     "cpu": "AMD Ryzen 5 PRO serie 3000",
-     "screen": "14\"",
-     "os": "Windows 11",
+     "name": "Lenovo ThinkPad T495s",
      "condition": "Reacondicionado, estado Correcto",
      "warranty": "24 meses de garantía",
      "store": "Back Market",
      "seller": "profesional de Back Market (nombre no mostrado)",
      "url": "https://www.backmarket.es/es-es/p/lenovo-thinkpad-t495s-14-ghz-ssd-256-gb-16gb-qwerty-espanol/cdce81d3-c5c7-46ee-86fc-0be73a9586c8",
-     "ram_gb": 16,
-     "ssd_gb": 256,
+     "specs": {
+      "cpu": "AMD Ryzen 5 PRO serie 3000",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "14\"",
+      "os": "Windows 11"
+     },
      "price": 374.0
     }
    ]
@@ -53,115 +59,131 @@
    "note": "Sin portátiles nuevos que cumplan todo en PcComponentes (el más barato con 16 GB costaba 509 €). En MediaMarkt, El Corte Inglés y Amazon no pude confirmar ninguno por 400 € o menos.",
    "deals": [
     {
-     "model": "Dell Latitude 7490",
-     "cpu": "Intel Core i5-8350U (8ª gen)",
-     "screen": "14\"",
-     "os": "Windows 11",
+     "name": "Dell Latitude 7490",
      "condition": "Reacondicionado, estado básico",
      "warranty": "24 meses de garantía",
      "store": "Back Market",
      "seller": "profesional de Back Market (nombre no mostrado)",
      "url": "https://www.backmarket.es/es-es/p/dell-latitude-7490-14-intel-i5-8350u-36-ghz-ssd-256-gb-16gb-teclado-espanol/2f6f8aae-5b1f-4796-a54e-979dd7383e80",
-     "ram_gb": 16,
-     "ssd_gb": 256,
+     "specs": {
+      "cpu": "Intel Core i5-8350U (8ª gen)",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "14\"",
+      "os": "Windows 11"
+     },
      "price": 290.99
     },
     {
-     "model": "HP EliteBook 830 G6",
-     "cpu": "Intel Core i5 8ª gen (1,6 GHz)",
-     "screen": "13\"",
-     "os": "Windows 11",
+     "name": "HP EliteBook 830 G6",
      "condition": "Reacondicionado, estado básico",
      "warranty": "24 meses de garantía",
      "store": "Back Market",
      "seller": "profesional de Back Market (nombre no mostrado)",
      "url": "https://www.backmarket.es/es-es/p/hp-elitebook-830-g6-13-core-i5-16-ghz-ssd-256-gb-16gb-teclado-espanol/2b609c9c-c3ab-46cb-b32b-eb364688193b",
-     "ram_gb": 16,
-     "ssd_gb": 256,
+     "specs": {
+      "cpu": "Intel Core i5 8ª gen (1,6 GHz)",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "13\"",
+      "os": "Windows 11"
+     },
      "price": 310.0
     },
     {
-     "model": "HP EliteBook 830 G5",
-     "cpu": "Intel Core i5 (1,6 GHz)",
-     "screen": "13\"",
-     "os": "Windows 11",
+     "name": "HP EliteBook 830 G5",
      "condition": "Reacondicionado, estado básico",
      "warranty": "24 meses de garantía",
      "store": "Back Market",
      "seller": "profesional de Back Market (nombre no mostrado)",
      "url": "https://www.backmarket.es/es-es/p/hp-elitebook-830-g5-13-core-i5-16-ghz-ssd-256-gb-16gb-teclado-espanol/eea7d986-59d1-4aaf-a810-11fb1baebac1",
-     "ram_gb": 16,
-     "ssd_gb": 256,
+     "specs": {
+      "cpu": "Intel Core i5 (1,6 GHz)",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "13\"",
+      "os": "Windows 11"
+     },
      "price": 315.79
     },
     {
-     "model": "Dell Latitude 7400",
-     "cpu": "Intel Core i5 (1,6 GHz)",
-     "screen": "14\"",
-     "os": "Windows 11",
+     "name": "Dell Latitude 7400",
      "condition": "Reacondicionado, estado básico",
      "warranty": "24 meses de garantía",
      "store": "Back Market",
      "seller": "profesional de Back Market (nombre no mostrado)",
      "url": "https://www.backmarket.es/es-es/p/dell-latitude-7400-14-16-ghz-ssd-256-gb-16gb-qwerty-espanol/e3f42334-289b-4203-aba4-89e6a7ed9c89",
-     "ram_gb": 16,
-     "ssd_gb": 256,
+     "specs": {
+      "cpu": "Intel Core i5 (1,6 GHz)",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "14\"",
+      "os": "Windows 11"
+     },
      "price": 327.89
     },
     {
-     "model": "Lenovo ThinkPad T490",
-     "cpu": "Intel Core i5 (1,6 GHz)",
-     "screen": "14\"",
-     "os": "Windows 11",
+     "name": "Lenovo ThinkPad T490",
      "condition": "Reacondicionado, estado básico",
      "warranty": "24 meses de garantía",
      "store": "Back Market",
      "seller": "profesional de Back Market (nombre no mostrado)",
      "url": "https://www.backmarket.es/es-es/p/lenovo-thinkpad-t490-14-core-i5-16-ghz-ssd-256-gb-16gb-qwerty-espanol/9c96b9b8-5808-4125-a308-cdd300c9b2fb",
-     "ram_gb": 16,
-     "ssd_gb": 256,
+     "specs": {
+      "cpu": "Intel Core i5 (1,6 GHz)",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "14\"",
+      "os": "Windows 11"
+     },
      "price": 359.0
     },
     {
-     "model": "Lenovo ThinkPad T480s",
-     "cpu": "Intel Core i7 8ª gen (1,9 GHz)",
-     "screen": "14\"",
-     "os": "Windows 11",
+     "name": "Lenovo ThinkPad T480s",
      "condition": "Reacondicionado, estado básico",
      "warranty": "24 meses de garantía",
      "store": "Back Market",
      "seller": "profesional de Back Market (nombre no mostrado)",
      "url": "https://www.backmarket.es/es-es/p/lenovo-thinkpad-t480s-14-core-i7-19-ghz-ssd-256-gb-16gb-teclado-espanol/462da9ab-6c04-44e7-9c86-54534b021186",
-     "ram_gb": 16,
-     "ssd_gb": 256,
+     "specs": {
+      "cpu": "Intel Core i7 8ª gen (1,9 GHz)",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "14\"",
+      "os": "Windows 11"
+     },
      "price": 367.0
     },
     {
-     "model": "HP EliteBook 840 G7",
-     "cpu": "Intel Core i5 (1,7 GHz)",
-     "screen": "14\"",
-     "os": "Windows 11",
+     "name": "HP EliteBook 840 G7",
      "condition": "Reacondicionado, estado básico",
      "warranty": "24 meses de garantía",
      "store": "Back Market",
      "seller": "profesional de Back Market (nombre no mostrado)",
      "url": "https://www.backmarket.es/es-es/p/hp-elitebook-840-g7-14-core-i5-17-ghz-ssd-512-gb-16gb-qwerty-espanol/be708128-c86f-47d6-b156-fd49d960baba",
-     "ram_gb": 16,
-     "ssd_gb": 512,
+     "specs": {
+      "cpu": "Intel Core i5 (1,7 GHz)",
+      "ram_gb": 16,
+      "ssd_gb": 512,
+      "screen": "14\"",
+      "os": "Windows 11"
+     },
      "price": 373.0
     },
     {
-     "model": "HP EliteBook 830 G7",
-     "cpu": "Intel Core i5 (1,7 GHz)",
-     "screen": "13\"",
-     "os": "Windows 11",
+     "name": "HP EliteBook 830 G7",
      "condition": "Reacondicionado, estado básico",
      "warranty": "24 meses de garantía",
      "store": "Back Market",
      "seller": "profesional de Back Market (nombre no mostrado)",
      "url": "https://www.backmarket.es/es-es/p/hp-elitebook-830-g7-13-core-i5-17-ghz-ssd-512-gb-16gb-qwerty-espanol/2a57a15e-c456-476c-8f83-716856a99ffb",
-     "ram_gb": 16,
-     "ssd_gb": 512,
+     "specs": {
+      "cpu": "Intel Core i5 (1,7 GHz)",
+      "ram_gb": 16,
+      "ssd_gb": 512,
+      "screen": "13\"",
+      "os": "Windows 11"
+     },
      "price": 399.34
     }
    ]
@@ -171,73 +193,83 @@
    "note": "No encontré portátiles nuevos con 16 GB por 400 € o menos en PcComponentes, MediaMarkt, El Corte Inglés ni Amazon.es que pudiera confirmar.",
    "deals": [
     {
-     "model": "HP EliteBook 840 G7",
-     "cpu": "Intel Core i5-10310U (10ª gen)",
-     "screen": "14\"",
-     "os": "Windows 11",
+     "name": "HP EliteBook 840 G7",
      "condition": "Reacondicionado, estado Correcto",
      "warranty": "24 meses de garantía",
      "store": "Back Market",
      "seller": "WEBSTORE SRL",
      "url": "https://www.backmarket.es/es-es/p/hp-elitebook-840-g7-14-core-i5-17-ghz-ssd-512-gb-16gb-qwerty-espanol/be708128-c86f-47d6-b156-fd49d960baba?l=12",
-     "ram_gb": 16,
-     "ssd_gb": 512,
+     "specs": {
+      "cpu": "Intel Core i5-10310U (10ª gen)",
+      "ram_gb": 16,
+      "ssd_gb": 512,
+      "screen": "14\"",
+      "os": "Windows 11"
+     },
      "price": 373.0
     },
     {
-     "model": "Dell Latitude 5400",
-     "cpu": "Intel Core i7 8ª gen (1,9 GHz)",
-     "screen": "14\" Full HD",
-     "os": "Windows 11",
+     "name": "Dell Latitude 5400",
      "condition": "Reacondicionado, estado Correcto",
      "warranty": "24 meses de garantía",
      "store": "Back Market",
      "seller": "VorPc",
      "url": "https://www.backmarket.es/es-es/p/dell-latitude-5400-14-core-i7-19-ghz-ssd-256-gb-16gb-qwerty-espanol/38afd406-550f-4176-bb0e-acec34e970de?l=12",
-     "ram_gb": 16,
-     "ssd_gb": 256,
+     "specs": {
+      "cpu": "Intel Core i7 8ª gen (1,9 GHz)",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "14\" Full HD",
+      "os": "Windows 11"
+     },
      "price": 334.79
     },
     {
-     "model": "Dell Latitude 7400",
-     "cpu": "Intel Core i5-8365U (8ª gen)",
-     "screen": "14\"",
-     "os": "Windows 11",
+     "name": "Dell Latitude 7400",
      "condition": "Reacondicionado, estado Correcto",
      "warranty": "24 meses de garantía",
      "store": "Back Market",
      "seller": "VorPc",
      "url": "https://www.backmarket.es/es-es/p/dell-latitude-7400-14-16-ghz-ssd-256-gb-16gb-qwerty-espanol/e3f42334-289b-4203-aba4-89e6a7ed9c89?l=12",
-     "ram_gb": 16,
-     "ssd_gb": 256,
+     "specs": {
+      "cpu": "Intel Core i5-8365U (8ª gen)",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "14\"",
+      "os": "Windows 11"
+     },
      "price": 327.89
     },
     {
-     "model": "HP EliteBook 830 G6",
-     "cpu": "Intel Core i5 8ª gen (1,6 GHz)",
-     "screen": "13,3\" Full HD",
-     "os": "Windows 11",
+     "name": "HP EliteBook 830 G6",
      "condition": "Reacondicionado, estado Excelente",
      "warranty": "24 meses de garantía",
      "store": "Back Market",
      "seller": "PEDROCHES PRO COMPONENTES SL",
      "url": "https://www.backmarket.es/es-es/p/hp-elitebook-830-g6-13-core-i5-16-ghz-ssd-256-gb-16gb-teclado-espanol/2b609c9c-c3ab-46cb-b32b-eb364688193b?l=10",
-     "ram_gb": 16,
-     "ssd_gb": 256,
+     "specs": {
+      "cpu": "Intel Core i5 8ª gen (1,6 GHz)",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "13,3\" Full HD",
+      "os": "Windows 11"
+     },
      "price": 346.0
     },
     {
-     "model": "HP EliteBook 830 G5",
-     "cpu": "Intel Core i5 8ª gen (1,6 GHz)",
-     "screen": "13,3\" Full HD",
-     "os": "Windows 11",
+     "name": "HP EliteBook 830 G5",
      "condition": "Reacondicionado, estado Muy bueno",
      "warranty": "24 meses de garantía",
      "store": "Back Market",
      "seller": "ECOPC",
      "url": "https://www.backmarket.es/es-es/p/hp-elitebook-830-g5-13-core-i5-16-ghz-ssd-256-gb-16gb-teclado-espanol/eea7d986-59d1-4aaf-a810-11fb1baebac1?l=11",
-     "ram_gb": 16,
-     "ssd_gb": 256,
+     "specs": {
+      "cpu": "Intel Core i5 8ª gen (1,6 GHz)",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "13,3\" Full HD",
+      "os": "Windows 11"
+     },
      "price": 352.49
     }
    ]

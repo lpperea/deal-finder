@@ -1,0 +1,29 @@
+{
+  "title": "Portátiles",
+  "headline": "Portátiles por 400 € o menos",
+  "subtitle": "16 GB de RAM, SSD de 256 GB o más y Windows 11 o sin sistema.",
+  "active": true,
+  "max_price": 400,
+  "stores": {
+    "PcComponentes": "pccomponentes.com",
+    "MediaMarkt": "mediamarkt.es",
+    "El Corte Inglés": "elcorteingles.es",
+    "Amazon.es": "amazon.es",
+    "Back Market": "backmarket.es"
+  },
+  "requirements": [
+    "16 GB of RAM or more",
+    "SSD of 256 GB or more",
+    "Windows 11, or no operating system (FreeDOS / sin sistema operativo)",
+    "400 € or less, VAT included",
+    "New, or refurbished with a warranty",
+    "PcComponentes: only items sold by PcComponentes itself, no marketplace sellers"
+  ],
+  "fields": [
+    {"key": "cpu", "label": "Procesador", "required": true},
+    {"key": "ram_gb", "label": "RAM", "unit": "GB", "min": 16},
+    {"key": "ssd_gb", "label": "SSD", "unit": "GB", "min": 256},
+    {"key": "screen", "label": "Pantalla"},
+    {"key": "os", "label": "Sistema", "required": true}
+  ]
+}

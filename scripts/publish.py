@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Add one day's search to data/deals.json, commit and push. Standard library only.
+"""Publish search results to the page. Standard library only.
 
-    python scripts/publish.py --file day.json
-    python scripts/publish.py --file day.json --no-push   # only update the data file
+    python scripts/publish.py laptops --file day.json   # add one day's results to a search
+    python scripts/publish.py --sync                    # publish new or edited searches/*.json
+    Add --no-push to either to change the local files only.
 
-day.json:
-    {"date": "2026-12-23", "note": "...", "deals": [{"model": "...", "cpu": "...",
-     "ram_gb": 16, "ssd_gb": 256, "screen": "...", "os": "Windows 11",
-     "condition": "...", "warranty": "...", "price": 279.0, "store": "MediaMarkt",
-     "seller": "...", "url": "https://..."}]}
-
-Publishing the same date again replaces that day. "deals" may be empty.
+Each search is defined in searches/<id>.json (see README.md). day.json holds:
+    {"date": "2026-12-23", "note": "...", "deals": [{"name": "...", "specs": {"ram_gb": 16},
+     "condition": "...", "warranty": "...", "price": 279.0, "store": "...", "seller": "...",
+     "url": "https://..."}]}
+The keys in "specs" are that search's "fields". Publishing a date again replaces
+that day. "deals" may be empty.
 """
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -23,46 +24,152 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data" / "deals.json"
-STORES = {
-    "PcComponentes": "pccomponentes.com",
-    "MediaMarkt": "mediamarkt.es",
-    "El Corte Inglés": "elcorteingles.es",
-    "Amazon.es": "amazon.es",
-    "Back Market": "backmarket.es",
-}
-TEXT = ("model", "cpu", "screen", "os", "condition", "warranty", "store", "seller", "url")
-REQUIRED = ("model", "cpu", "os", "condition", "store", "url")
-MAX_PRICE = 400
+SEARCHES = ROOT / "searches"
+DATA = ROOT / "data"
+TEXT = ("name", "condition", "warranty", "store", "seller", "url")
+REQUIRED = ("name", "condition", "store", "url")
 
 
-def number(value) -> bool:
+class Invalid(Exception):
+    pass
+
+
+def is_number(value) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
-def clean(deal: dict, n: int) -> dict:
-    def fail(why):
-        sys.exit(f"ERROR: deal {n} ({deal.get('model')}): {why}")
+def text(value, name: str, required: bool = False) -> str:
+    if not isinstance(value, str) or len(value) > 600:
+        raise Invalid(f"{name} must be text")
+    if required and not value.strip():
+        raise Invalid(f"{name} is missing")
+    return value.strip()
 
+
+def read(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError) as e:
+        raise Invalid(f"cannot read {path}: {e}") from e
+
+
+def write(path: Path, value) -> None:
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=1) + "\n",
+                    encoding="utf-8", newline="\n")
+
+
+def load_search(sid: str) -> dict:
+    path = SEARCHES / f"{sid}.json"
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", sid) or sid == "index":
+        raise Invalid(f"bad search id {sid!r}: use lowercase letters, digits and dashes")
+    if not path.exists():
+        known = ", ".join(sorted(p.stem for p in SEARCHES.glob("*.json")))
+        raise Invalid(f"no search {sid!r}; there is: {known}")
+    s = read(path)
+    try:
+        for key in ("title", "headline"):
+            text(s[key], key, required=True)
+        text(s.get("subtitle", ""), "subtitle")
+        if not isinstance(s["active"], bool):
+            raise Invalid("active must be true or false")
+        if not is_number(s["max_price"]) or s["max_price"] <= 0:
+            raise Invalid("max_price must be a positive number")
+        if not s["stores"] or not all(re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", d) for d in s["stores"].values()):
+            raise Invalid('stores must map names to domains, like "MediaMarkt": "mediamarkt.es"')
+        if not s["requirements"]:
+            raise Invalid("requirements is empty")
+        keys = [f["key"] for f in s["fields"]]
+        if len(set(keys)) != len(keys):
+            raise Invalid("two fields share a key")
+        for f in s["fields"]:
+            text(f["label"], f"label of field {f['key']}", required=True)
+    except (KeyError, TypeError, AttributeError) as e:
+        raise Invalid(f"{path.name}: missing or wrong {e}") from e
+    except Invalid as e:
+        raise Invalid(f"{path.name}: {e}") from e
+    return s
+
+
+def clean_specs(specs, fields: list) -> dict:
+    if not isinstance(specs, dict):
+        raise Invalid("specs must be an object")
+    unknown = set(specs) - {f["key"] for f in fields}
+    if unknown:
+        raise Invalid(f"unknown specs: {', '.join(sorted(unknown))}")
     out = {}
-    for key in TEXT:
-        value = deal.get(key, "")
-        if not isinstance(value, str) or len(value) > 600:
-            fail(f"{key} must be text")
-        out[key] = value.strip()
-        if key in REQUIRED and not out[key]:
-            fail(f"{key} is missing")
-    for key, low, high in (("ram_gb", 16, 1024), ("ssd_gb", 256, 16384), ("price", 1, MAX_PRICE)):
-        value = deal.get(key)
-        if not number(value) or not low <= value <= high:
-            fail(f"{key} must be a number from {low} to {high}, got {value!r}")
-        out[key] = value
-    domain = STORES.get(out["store"]) or fail(f"store must be one of {list(STORES)}")
+    for f in fields:
+        key, value = f["key"], specs.get(f["key"], "")
+        if "unit" in f or "min" in f or "max" in f:  # a number field
+            limited = "min" in f or "max" in f
+            if value in ("", None):
+                if limited or f.get("required"):
+                    raise Invalid(f"{key} is missing")
+                continue
+            if not is_number(value):
+                raise Invalid(f"{key} must be a number, got {value!r}")
+            if value < f.get("min", value) or value > f.get("max", value):
+                raise Invalid(f"{key} is {value}, outside the limits of this search")
+            out[key] = value
+        else:
+            value = text(value, key, f.get("required", False))
+            if value:
+                out[key] = value
+    return out
+
+
+def clean(deal: dict, search: dict) -> dict:
+    out = {k: text(deal.get(k, ""), k, k in REQUIRED) for k in TEXT}
+    out["specs"] = clean_specs(deal.get("specs", {}), search["fields"])
+    price = deal.get("price")
+    if not is_number(price) or not 0 < price <= search["max_price"]:
+        raise Invalid(f"price must be a number up to {search['max_price']}, got {price!r}")
+    out["price"] = price
+    domain = search["stores"].get(out["store"])
+    if not domain:
+        raise Invalid(f"store must be one of: {', '.join(search['stores'])}")
     link = urlsplit(out["url"])
     host = link.hostname or ""
     if link.scheme != "https" or not (host == domain or host.endswith("." + domain)):
-        fail(f"url must be an https link on {domain}")
+        raise Invalid(f"url must be an https link on {domain}")
     return out
+
+
+def add_day(sid: str, file: Path) -> str:
+    search, day = load_search(sid), read(file)
+    try:
+        when, found = date.fromisoformat(day["date"]).isoformat(), day["deals"]
+        note = text(day.get("note", ""), "note")
+        deals = []
+        for n, deal in enumerate(found, 1):
+            try:
+                deals.append(clean(deal, search))
+            except Invalid as e:
+                raise Invalid(f"deal {n} ({deal.get('name')}): {e}") from e
+    except (KeyError, TypeError, AttributeError, ValueError) as e:
+        raise Invalid(f"cannot use {file}: {type(e).__name__}: {e}") from e
+    path = DATA / f"{sid}.json"
+    runs = [r for r in read(path)["runs"] if r["date"] != when] if path.exists() else []
+    runs.append({"date": when, "note": note, "deals": deals})
+    write(path, {"runs": sorted(runs, key=lambda r: r["date"], reverse=True)})
+    return f"{sid} {when}: {len(deals)} deals"
+
+
+def build_index() -> int:
+    """List every search for the page, active ones first, then the most recent."""
+    out = []
+    for path in sorted(SEARCHES.glob("*.json")):
+        s, data = load_search(path.stem), DATA / path.name
+        if not data.exists():
+            write(data, {"runs": []})
+        runs = read(data)["runs"]
+        out.append({"id": path.stem, **{k: s.get(k, "") for k in ("title", "headline", "subtitle", "active", "max_price")},
+                    "last": runs[0]["date"] if runs else "",
+                    "fields": [{k: f[k] for k in ("key", "label", "unit") if k in f} for f in s["fields"]]})
+    out.sort(key=lambda s: s["last"], reverse=True)
+    out.sort(key=lambda s: not s["active"])
+    write(DATA / "index.json", {"searches": out})
+    return len(out)
 
 
 def git(*args: str) -> str:
@@ -70,38 +177,36 @@ def git(*args: str) -> str:
     r = subprocess.run([exe, "-C", str(ROOT), *args], capture_output=True, text=True,
                        encoding="utf-8", env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
     if r.returncode:
-        sys.exit(f"ERROR: git {args[0]} failed: {r.stderr.strip()}")
+        raise Invalid(f"git {args[0]} failed: {r.stderr.strip()}")
     return r.stdout.strip()
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Publish one day's laptop deals")
-    p.add_argument("--file", type=Path, required=True)
-    p.add_argument("--no-push", action="store_true")
+    p = argparse.ArgumentParser(description="Publish search results to the page")
+    p.add_argument("search", nargs="?", help="search id: the name of a file in searches/")
+    p.add_argument("--file", type=Path, help="one day's results")
+    p.add_argument("--sync", action="store_true", help="publish the search definitions, no new results")
+    p.add_argument("--no-push", action="store_true", help="change the local files only")
     a = p.parse_args()
+    if a.sync == bool(a.search) or bool(a.search) != bool(a.file):
+        p.error("use either: SEARCH --file day.json, or --sync")
     try:
-        day = json.loads(a.file.read_text(encoding="utf-8-sig"))
-        when = date.fromisoformat(day["date"]).isoformat()
-        deals = [clean(d, i) for i, d in enumerate(day["deals"], 1)]
-        note = str(day.get("note", "")).strip()
-    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
-        sys.exit(f"ERROR: cannot use {a.file}: {type(e).__name__}: {e}")
-
-    if not a.no_push:
-        git("pull", "--rebase", "--autostash", "--quiet")
-    runs = json.loads(DATA.read_text(encoding="utf-8"))["runs"] if DATA.exists() else []
-    runs = [r for r in runs if r["date"] != when] + [{"date": when, "note": note, "deals": deals}]
-    runs.sort(key=lambda r: r["date"], reverse=True)
-    DATA.write_text(json.dumps({"runs": runs}, ensure_ascii=False, indent=1) + "\n",
-                    encoding="utf-8", newline="\n")
-    if a.no_push:
-        print(f"Updated {when}: {len(deals)} deals (not pushed)")
-        return
-    git("add", "data/deals.json")
-    if git("status", "--porcelain", "--", "data/deals.json"):
-        git("commit", "--quiet", "-m", f"Add deals for {when}", "--", "data/deals.json")
-    git("push", "--quiet")  # also sends a commit left over from a failed push
-    print(f"Published {when}: {len(deals)} deals")
+        if not a.no_push:
+            git("pull", "--rebase", "--autostash", "--quiet")
+        done = add_day(a.search, a.file) if a.search else "searches"
+        count = build_index()
+        if a.sync:
+            done = f"{count} searches"
+        if a.no_push:
+            print(f"Updated {done} (not pushed)")
+            return
+        git("add", "--", "searches", "data")
+        if git("status", "--porcelain", "--", "searches", "data"):
+            git("commit", "--quiet", "-m", f"Update {done}", "--", "searches", "data")
+        git("push", "--quiet")  # also sends a commit left over from a failed push
+        print(f"Published {done}")
+    except Invalid as e:
+        sys.exit(f"ERROR: {e}")
 
 
 if __name__ == "__main__":
