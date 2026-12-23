@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ofertas de portátiles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f2f2ef);--soft:light-dark(#5c5c58,#b0b0aa);--plane:light-dark(#d8d8d4,#30302e);--line:light-dark(#c9c9c4,#454542)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+header{background:var(--plane)}
+header .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:500;margin:0 0 12px;text-wrap:balance}
+p{margin:0;max-width:65ch}
+#best{background:#ffe600;color:#111;padding:20px 24px;text-decoration:none;display:block}
+#best b{display:block;font-size:clamp(40px,6vw,64px);line-height:1.05;font-weight:500}
+#best:hover{text-decoration:underline}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+label{font-size:14px;color:var(--soft);display:grid;gap:4px;flex:1 1 170px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);height:44px;padding:0 12px;width:100%;border-radius:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#count{color:var(--soft);font-size:14px}
+ul{list-style:none;margin:0;padding:0}
+#list>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,auto);gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
+h2{font-size:22px;line-height:1.2;font-weight:600;margin:0 0 4px}
+.meta{color:var(--soft);font-size:15px}
+.buy{text-align:right}
+.price{font-size:30px;line-height:1.1;font-weight:500;white-space:nowrap}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-top:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.go:hover{text-decoration:underline}
+details{margin-top:8px;font-size:15px}
+summary{cursor:pointer;min-height:32px;padding-block:4px}
+details li{padding:2px 0;color:var(--soft)}
+#notes li{padding:12px 0;border-top:1px solid var(--line)}
+#notes b{font-weight:600}
+@media(max-width:640px){header .in{grid-template-columns:minmax(0,1fr)}#list>li{grid-template-columns:minmax(0,1fr)}.buy{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.go{margin:0}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <div><h1>Portátiles por 400 € o menos</h1>
+  <p>16 GB de RAM, SSD de 256 GB o más y Windows 11 o sin sistema. <span id="when">Cargando resultados…</span></p></div>
+  <a id="best" target="_blank" rel="noopener noreferrer" hidden></a>
+</div></header>
+<main class="band"><div class="in">
+  <form id="filters">
+    <label>Buscar<input id="q" type="search" placeholder="Modelo, procesador, vendedor"></label>
+    <label>Tienda<select id="store"><option value="">Todas</option></select></label>
+    <label>Mostrar<select id="scope"><option value="all">Todos los resultados</option><option value="last">Solo la última búsqueda</option></select></label>
+    <label>Ordenar<select id="sort"><option value="price">Precio más bajo</option><option value="date">Más recientes</option></select></label>
+  </form>
+  <p id="count" role="status"></p>
+  <ul id="list"></ul>
+</div></main>
+<section class="band"><div class="in">
+  <h2>Notas de cada búsqueda</h2>
+  <ul id="notes"></ul>
+  <p class="meta">Los precios son los que mostraba la tienda en la fecha indicada y pueden haber cambiado o agotarse. En los reacondicionados dependen del estado elegido.</p>
+</div></section>
+<script>
+{
+const $ = id => document.getElementById(id);
+const eur = n => n.toLocaleString('es-ES', {style:'currency', currency:'EUR'});
+const day = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d).toLocaleDateString('es-ES', {day:'numeric', month:'long', year:'numeric'}); };
+// All data goes in as text, never as markup.
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+const link = (e, url) => { if (/^https:\/\//.test(url)) e.href = url; e.target = '_blank'; e.rel = 'noopener noreferrer'; return e; };
+let items = [], last = '';
+
+const draw = () => {
+  const q = $('q').value.trim().toLowerCase(), store = $('store').value;
+  const show = items.filter(p =>
+    (!store || p.store === store) &&
+    ($('scope').value === 'all' || p.date === last) &&
+    q.split(/\s+/).every(w => p.text.includes(w)));
+  show.sort((a,b) => $('sort').value === 'date' ? b.date.localeCompare(a.date) || a.price - b.price : a.price - b.price);
+  $('count').textContent = show.length ? `${show.length} ${show.length === 1 ? 'portátil' : 'portátiles'}` : 'Ningún resultado con estos filtros.';
+  $('list').replaceChildren(...show.map(p => {
+    const info = el('div', '',
+      el('h2', '', p.model),
+      el('p', '', [p.cpu, `${p.ram_gb} GB RAM`, `SSD ${p.ssd_gb} GB`, p.screen, p.os].filter(Boolean).join(' · ')),
+      el('p', 'meta', [p.condition, p.warranty].filter(Boolean).join(' · ')),
+      el('p', 'meta', `${p.store} · Vendedor: ${p.seller || 'no indicado'}`),
+      el('p', 'meta', `Visto el ${day(p.date)}`));
+    if (p.seen.length > 1) info.append(el('details', '', el('summary', '', `Precios anteriores (${p.seen.length - 1})`),
+      el('ul', '', ...p.seen.slice(1).map(s => el('li', '', `${day(s.date)}: ${eur(s.price)} · ${s.condition}`)))));
+    const go = link(el('a', 'go', `Ver en ${p.store}`), p.url);
+    go.setAttribute('aria-label', `Ver ${p.model} en ${p.store}`);
+    return el('li', '', info, el('div', 'buy', el('div', 'price', eur(p.price)), go));
+  }));
+};
+
+fetch('data/deals.json', {cache:'no-cache'}).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(({runs}) => {
+  runs.sort((a,b) => b.date.localeCompare(a.date));
+  last = runs[0]?.date || '';
+  const byUrl = new Map();
+  for (const run of runs) for (const d of run.deals) {
+    const key = d.url.split(/[?#]/)[0], hit = byUrl.get(key), seen = {...d, date: run.date};
+    if (hit) hit.seen.push(seen); else byUrl.set(key, {...seen, seen: [seen]});
+  }
+  items = [...byUrl.values()];
+  for (const p of items) p.text = [p.model, p.cpu, p.store, p.seller, p.condition, p.screen, p.os].join(' ').toLowerCase();
+  for (const s of [...new Set(items.map(p => p.store))].sort()) $('store').append(new Option(s, s));
+  $('when').textContent = last ? `Última búsqueda: ${day(last)}.` : 'Todavía no hay resultados.';
+  const best = items.filter(p => p.date === last).sort((a,b) => a.price - b.price)[0];
+  if (best) { link($('best'), best.url).replaceChildren('El más barato de la última búsqueda', el('b', '', eur(best.price)), `${best.model}, en ${best.store}`); $('best').hidden = false; }
+  $('notes').replaceChildren(...runs.map(r => el('li', '', el('b', '', day(r.date)), ` · ${r.deals.length} ${r.deals.length === 1 ? 'oferta' : 'ofertas'}. ${r.note || ''}`)));
+  draw();
+}).catch(() => { $('when').textContent = 'No se han podido cargar los resultados. Recarga la página.'; });
+$('filters').addEventListener('input', draw);
+$('filters').addEventListener('submit', e => e.preventDefault());
+}
+</script>
+</body>
+</html>
