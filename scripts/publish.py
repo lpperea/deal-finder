@@ -2,10 +2,11 @@
 """Publish search results to the page. Standard library only.
 
     python scripts/publish.py laptops --file day.json   # add one day's results to a search
-    python scripts/publish.py --sync                    # publish new or edited searches/*.json
+    python scripts/publish.py --sync                    # create or refresh the page of every search
     Add --no-push to either to change the local files only.
 
-Each search is defined in searches/<id>.json (see README.md). day.json holds:
+Each search is defined in searches/<id>.json (see README.md) and gets its own page,
+<id>/index.html. day.json holds:
     {"date": "2026-12-23", "note": "...", "deals": [{"name": "...", "specs": {"ram_gb": 16},
      "condition": "...", "warranty": "...", "price": 279.0, "store": "...", "seller": "...",
      "url": "https://..."}]}
@@ -13,6 +14,7 @@ The keys in "specs" are that search's "fields". Publishing a date again replaces
 that day. "deals" may be empty.
 """
 import argparse
+import html
 import json
 import os
 import re
@@ -21,11 +23,14 @@ import subprocess
 import sys
 from datetime import date
 from pathlib import Path
+from string import Template
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SEARCHES = ROOT / "searches"
 DATA = ROOT / "data"
+ASSETS = ROOT / "assets"
+RESERVED = {"assets", "data", "scripts", "searches"}
 TEXT = ("name", "condition", "warranty", "store", "seller", "url")
 REQUIRED = ("name", "condition", "store", "url")
 
@@ -61,8 +66,8 @@ def write(path: Path, value) -> None:
 
 def load_search(sid: str) -> dict:
     path = SEARCHES / f"{sid}.json"
-    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", sid) or sid == "index":
-        raise Invalid(f"bad search id {sid!r}: use lowercase letters, digits and dashes")
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", sid) or sid in RESERVED:
+        raise Invalid(f"bad search id {sid!r}: use lowercase letters, digits and dashes, and not a folder of this project")
     if not path.exists():
         known = ", ".join(sorted(p.stem for p in SEARCHES.glob("*.json")))
         raise Invalid(f"no search {sid!r}; there is: {known}")
@@ -71,8 +76,6 @@ def load_search(sid: str) -> dict:
         for key in ("title", "headline"):
             text(s[key], key, required=True)
         text(s.get("subtitle", ""), "subtitle")
-        if not isinstance(s["active"], bool):
-            raise Invalid("active must be true or false")
         if not is_number(s["max_price"]) or s["max_price"] <= 0:
             raise Invalid("max_price must be a positive number")
         if not s["stores"] or not all(re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", d) for d in s["stores"].values()):
@@ -155,21 +158,22 @@ def add_day(sid: str, file: Path) -> str:
     return f"{sid} {when}: {len(deals)} deals"
 
 
-def build_index() -> int:
-    """List every search for the page, active ones first, then the most recent."""
-    out = []
-    for path in sorted(SEARCHES.glob("*.json")):
-        s, data = load_search(path.stem), DATA / path.name
-        if not data.exists():
-            write(data, {"runs": []})
-        runs = read(data)["runs"]
-        out.append({"id": path.stem, **{k: s.get(k, "") for k in ("title", "headline", "subtitle", "active", "max_price")},
-                    "last": runs[0]["date"] if runs else "",
-                    "fields": [{k: f[k] for k in ("key", "label", "unit") if k in f} for f in s["fields"]]})
-    out.sort(key=lambda s: s["last"], reverse=True)
-    out.sort(key=lambda s: not s["active"])
-    write(DATA / "index.json", {"searches": out})
-    return len(out)
+def build_pages() -> list:
+    """Write one page per search, plus the main page that links to them."""
+    page = Template((ASSETS / "search.html").read_text(encoding="utf-8"))
+    home = Template((ASSETS / "home.html").read_text(encoding="utf-8"))
+    ids, links = sorted(p.stem for p in SEARCHES.glob("*.json")), []
+    for sid in ids:
+        s = {k: html.escape(v) for k, v in load_search(sid).items() if isinstance(v, str)}
+        if not (DATA / f"{sid}.json").exists():
+            write(DATA / f"{sid}.json", {"runs": []})
+        (ROOT / sid).mkdir(exist_ok=True)
+        (ROOT / sid / "index.html").write_text(
+            page.substitute(id=sid, title=s["title"], headline=s["headline"], subtitle=s.get("subtitle", "")),
+            encoding="utf-8", newline="\n")
+        links.append(f'<li><a href="{sid}/">{s["headline"]}</a></li>')
+    (ROOT / "index.html").write_text(home.substitute(links="\n".join(links)), encoding="utf-8", newline="\n")
+    return ids
 
 
 def git(*args: str) -> str:
@@ -185,7 +189,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Publish search results to the page")
     p.add_argument("search", nargs="?", help="search id: the name of a file in searches/")
     p.add_argument("--file", type=Path, help="one day's results")
-    p.add_argument("--sync", action="store_true", help="publish the search definitions, no new results")
+    p.add_argument("--sync", action="store_true", help="create or refresh the pages, no new results")
     p.add_argument("--no-push", action="store_true", help="change the local files only")
     a = p.parse_args()
     if a.sync == bool(a.search) or bool(a.search) != bool(a.file):
@@ -194,15 +198,16 @@ def main() -> None:
         if not a.no_push:
             git("pull", "--rebase", "--autostash", "--quiet")
         done = add_day(a.search, a.file) if a.search else "searches"
-        count = build_index()
+        ids = build_pages()
         if a.sync:
-            done = f"{count} searches"
+            done = f"pages: {', '.join(ids)}"
         if a.no_push:
             print(f"Updated {done} (not pushed)")
             return
-        git("add", "--", "searches", "data")
-        if git("status", "--porcelain", "--", "searches", "data"):
-            git("commit", "--quiet", "-m", f"Update {done}", "--", "searches", "data")
+        paths = ["index.html", "searches", "data", *ids]
+        git("add", "--", *paths)
+        if git("status", "--porcelain", "--", *paths):
+            git("commit", "--quiet", "-m", f"Update {done}", "--", *paths)
         git("push", "--quiet")  # also sends a commit left over from a failed push
         print(f"Published {done}")
     except Invalid as e:

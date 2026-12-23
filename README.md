@@ -1,28 +1,30 @@
 # deal-finder
 
-Daily searches for good prices in Spanish stores, on one static page:
-https://lpperea.github.io/deal-finder/
+Searches for good prices in Spanish stores. Each search (laptops, a monitor, a
+backpack...) has its own static page:
 
-Each search (laptops, a monitor, a backpack...) is one file. A daily scheduled
-task runs every active search and publishes what it finds.
+- https://lpperea.github.io/deal-finder/laptops/
+
+https://lpperea.github.io/deal-finder/ is a plain list of the pages.
 
 - `searches/<id>.json`: what to look for. The only file to write for a new search.
 - `data/<id>.json`: that search's results, day by day. Written by the script.
-- `data/index.json`: the list of searches for the page. Written by the script.
-- `index.html`: the page. No build step; GitHub Pages serves `main`.
-- `scripts/publish.py`: checks results against the search, then commits and pushes.
+- `<id>/index.html` and `index.html`: the pages. Written by the script.
+- `assets/`: the design, code and templates that all pages share.
+- `scripts/publish.py`: checks results, writes the pages, commits and pushes.
+
+GitHub Pages serves the `main` branch.
 
 ## Add a search
 
 Create `searches/<id>.json` (lowercase letters, digits and dashes; the id is also
-the link: `/#<id>`):
+the address: `/<id>/`):
 
 ```json
 {
   "title": "Mochilas",
   "headline": "Mochilas por 80 € o menos",
   "subtitle": "20 litros o más, con hueco para portátil.",
-  "active": true,
   "max_price": 80,
   "stores": {"Decathlon": "decathlon.es", "Amazon.es": "amazon.es"},
   "requirements": ["20 litres or more", "Padded laptop sleeve", "80 € or less, VAT included"],
@@ -39,10 +41,12 @@ the link: `/#<id>`):
   value is a number, and `min`/`max` are enforced. Add `"required": true` to a
   text field that must always be there.
 
-Then run `python scripts/publish.py --sync` to put it on the page.
+Then run `python scripts/publish.py --sync` to create and publish its page.
 
-## Pause a search
+## Daily run
 
-Set `"active": false` and run `--sync`. Its results stay on the page.
+A Claude desktop scheduled task (`telegram-laptop-deals`) runs the searches named
+in its prompt, for now only `laptops`. A new search is not run daily until it is
+added there.
 
 Everything in this repo is public, including the search files.

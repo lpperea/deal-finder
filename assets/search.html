@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Made by scripts/publish.py from assets/search.html -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>$title: ofertas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-search="$id">
+<header class="band"><div class="in">
+  <div class="top">
+    <div><h1>$headline</h1><p>$subtitle</p><p id="when" role="status">Cargando resultados…</p></div>
+    <a id="best" hidden></a>
+  </div>
+  <div id="chart" hidden>
+    <div id="plot" role="group" aria-label="Precio de cada producto"></div>
+    <div id="axis" aria-hidden="true"></div>
+    <p id="tip" class="soft"></p>
+  </div>
+</div></header>
+<div id="body" hidden>
+<main class="band"><div class="in">
+  <form id="filters">
+    <label>Buscar<input id="q" type="search" placeholder="Modelo, característica, vendedor"></label>
+    <label>Tienda<select id="store"></select></label>
+    <label>Mostrar<select id="scope"><option value="all">Todos los resultados</option><option value="last">Solo la última búsqueda</option></select></label>
+    <label>Ordenar<select id="sort"><option value="price">Precio más bajo</option><option value="date">Más recientes</option></select></label>
+  </form>
+  <p id="count" class="soft" role="status"></p>
+  <ul id="list"></ul>
+</div></main>
+<section class="band"><div class="in">
+  <h2>Notas de cada búsqueda</h2>
+  <ul id="notes"></ul>
+  <p class="soft">Los precios son los que mostraba la tienda en la fecha indicada y pueden haber cambiado o agotarse. En los productos reacondicionados dependen del estado elegido.</p>
+</div></section>
+</div>
+<script src="../assets/app.js" type="module"></script>
+</body>
+</html>

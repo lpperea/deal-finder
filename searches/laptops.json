@@ -2,7 +2,6 @@
   "title": "Portátiles",
   "headline": "Portátiles por 400 € o menos",
   "subtitle": "16 GB de RAM, SSD de 256 GB o más y Windows 11 o sin sistema.",
-  "active": true,
   "max_price": 400,
   "stores": {
     "PcComponentes": "pccomponentes.com",
