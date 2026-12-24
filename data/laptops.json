@@ -1,6 +1,140 @@
 {
  "runs": [
   {
+   "date": "2026-12-24",
+   "note": "En El Corte Inglés no había portátiles nuevos con 16 GB por 400 € o menos. Amazon.es no se pudo revisar.",
+   "deals": [
+    {
+     "name": "HP EliteBook 830 G7 (Replay)",
+     "condition": "Reacondicionado, estado Funcional",
+     "warranty": "1 año de garantía",
+     "store": "PcComponentes",
+     "seller": "PcComponentes",
+     "url": "https://www.pccomponentes.com/portatil-replay-hp-elitebook-830-g7-intel-core-i7-10-gen-32gb-256-ssd-13-3-refurbished",
+     "specs": {
+      "cpu": "Intel Core i7 (10ª gen)",
+      "ram_gb": 32,
+      "ssd_gb": 256,
+      "screen": "13,3\"",
+      "os": "Windows 11 Pro"
+     },
+     "price": 399.0
+    },
+    {
+     "name": "Dell Latitude 5590 (512 GB)",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "garantía legal",
+     "store": "MediaMarkt",
+     "seller": "VORPC (marketplace)",
+     "url": "https://www.mediamarkt.es/es/product/_portatil-dell-latitude-5590-156-full-hd-intel-core-i5-8350u-16-gb-ram-512-gb-ssd-uhd-620-windows-11-negro-191753301.html",
+     "specs": {
+      "cpu": "Intel Core i5-8350U",
+      "ram_gb": 16,
+      "ssd_gb": 512,
+      "screen": "15,6\" Full HD",
+      "os": "Windows 11"
+     },
+     "price": 353.43
+    },
+    {
+     "name": "Lenovo ThinkPad T14s G1 (Replay)",
+     "condition": "Reacondicionado, estado Funcional",
+     "warranty": "1 año de garantía",
+     "store": "PcComponentes",
+     "seller": "PcComponentes",
+     "url": "https://www.pccomponentes.com/portatil-replay-lenovo-thinkpad-t14s-g1-i5-10-16gb-256gb-ssd-14-refurbished",
+     "specs": {
+      "cpu": "Intel Core i5-10310U",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "14\" HD (1366x768)",
+      "os": "Windows 11 Pro"
+     },
+     "price": 379.0
+    },
+    {
+     "name": "Dell Latitude 7400",
+     "condition": "Reacondicionado, estado Excelente",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "VorPc",
+     "url": "https://www.backmarket.es/es-es/p/dell-latitude-7400-14-16-ghz-ssd-256-gb-16gb-qwerty-espanol/e3f42334-289b-4203-aba4-89e6a7ed9c89?l=10",
+     "specs": {
+      "cpu": "Intel Core i5-8365U",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "14\" Full HD",
+      "os": "Windows 11"
+     },
+     "price": 362.0
+    },
+    {
+     "name": "Dell Latitude 5400",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "VorPc",
+     "url": "https://www.backmarket.es/es-es/p/dell-latitude-5400-14-core-i7-19-ghz-ssd-256-gb-16gb-qwerty-espanol/38afd406-550f-4176-bb0e-acec34e970de?l=12",
+     "specs": {
+      "cpu": "Intel Core i7 8ª gen (1,9 GHz)",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "14\"",
+      "os": "Windows 11"
+     },
+     "price": 348.79
+    },
+    {
+     "name": "HP EliteBook 830 G6",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "FRANCE RESTORE",
+     "url": "https://www.backmarket.es/es-es/p/hp-elitebook-830-g6-13-core-i5-16-ghz-ssd-256-gb-16gb-teclado-espanol/2b609c9c-c3ab-46cb-b32b-eb364688193b?l=11",
+     "specs": {
+      "cpu": "Intel Core i5 8ª gen (1,6 GHz)",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "13\"",
+      "os": "Windows 11"
+     },
+     "price": 350.0
+    },
+    {
+     "name": "Dell Latitude 5590 (256 GB)",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "garantía legal",
+     "store": "MediaMarkt",
+     "seller": "VORPC (marketplace)",
+     "url": "https://www.mediamarkt.es/es/product/_portatil-dell-latitude-5590-156-full-hd-intel-core-i5-8350u-16-gb-ram-256-gb-ssd-uhd-620-windows-11-negro-191753300.html",
+     "specs": {
+      "cpu": "Intel Core i5-8350U",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "15,6\" Full HD",
+      "os": "Windows 11"
+     },
+     "price": 327.57
+    },
+    {
+     "name": "Lenovo ThinkPad T495s",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "furbify s.r.o.",
+     "url": "https://www.backmarket.es/es-es/p/lenovo-thinkpad-t495s-14-ghz-ssd-256-gb-16gb-qwerty-espanol/cdce81d3-c5c7-46ee-86fc-0be73a9586c8?l=12",
+     "specs": {
+      "cpu": "AMD Ryzen 5 serie 3000",
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "screen": "14\"",
+      "os": "Windows 11"
+     },
+     "price": 374.0
+    }
+   ]
+  },
+  {
    "date": "2026-12-23",
    "note": "En PcComponentes no hay portátiles de 16 GB/512 GB por 400 € o menos vendidos por PcComponentes (todos son de vendedores externos). Amazon.es y El Corte Inglés no se revisaron ese día.",
    "deals": [
