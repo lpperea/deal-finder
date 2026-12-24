@@ -1,7 +1,7 @@
 {
   "title": "Portátiles",
   "headline": "Portátiles por 400 € o menos",
-  "subtitle": "16 GB de RAM, SSD de 256 GB o más y Windows 11 o sin sistema.",
+  "subtitle": "Procesador con 9.000 puntos PassMark o más, 16 GB de RAM, SSD de 256 GB o más y Windows 11 o sin sistema.",
   "max_price": 400,
   "stores": {
     "PcComponentes": "pccomponentes.com",
@@ -11,6 +11,9 @@
     "Back Market": "backmarket.es"
   },
   "requirements": [
+    "Processor with a PassMark CPU Mark (multi-thread) of 9000 or more. The store page must show the exact processor model, or enough to be sure of it; if several models are possible, all must reach 9000. Leave out the listing if unsure",
+    "cpu_mark is not on the store page: take the current CPU Mark of that exact model from cpubenchmark.net. December 2026 values: Ryzen 5 PRO 5650U 13800, Core i5-1235U 12400, Ryzen 5 PRO 4650U 11900, Core i5-1135G7 9300, Core i5-1145G7 9150. Too slow: Intel Core U-series of 8th and 10th generation (i5 and i7), Ryzen 5 3500U",
+    "Search for those faster models by name (for example HP EliteBook 835 G7/G8 and 845 G7/G8, ThinkPad T14 AMD, Dell Latitude 5420 and 7420, HP EliteBook 840 G8), not only for the cheapest laptops",
     "16 GB of RAM or more",
     "SSD of 256 GB or more",
     "Windows 11, or no operating system (FreeDOS / sin sistema operativo)",
@@ -20,6 +23,7 @@
   ],
   "fields": [
     {"key": "cpu", "label": "Procesador", "required": true},
+    {"key": "cpu_mark", "label": "Puntos PassMark", "min": 9000},
     {"key": "ram_gb", "label": "RAM", "unit": "GB", "min": 16},
     {"key": "ssd_gb", "label": "SSD", "unit": "GB", "min": 256},
     {"key": "screen", "label": "Pantalla"},

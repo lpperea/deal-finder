@@ -70,7 +70,7 @@ const draw = () => {
   const words = $('q').value.trim().toLowerCase().split(/\s+/), store = $('store').value;
   const show = items.filter(p => (!store || p.store === store) && ($('scope').value === 'all' || p.date === last) && words.every(w => p.text.includes(w)));
   show.sort((a,b) => $('sort').value === 'date' ? b.date.localeCompare(a.date) || a.price - b.price : a.price - b.price);
-  $('count').textContent = show.length ? many(show.length, 'producto', 'productos') : 'Ningún resultado con estos filtros.';
+  $('count').textContent = show.length ? many(show.length, 'producto', 'productos') : items.length ? 'Ningún resultado con estos filtros.' : 'Todavía no hay ofertas que cumplan los requisitos.';
   cards = new Map(show.map(p => [p.key, card(p)]));
   $('list').replaceChildren(...cards.values());
   plot(show);
@@ -89,6 +89,7 @@ const load = async () => {
   $('best').hidden = !best;
   if (best) link($('best'), best.url).replaceChildren('El más barato de la última búsqueda', el('b', '', eur(best.price)), `${best.name}, en ${best.store}`);
   $('notes').replaceChildren(...runs.map(r => el('li', '', el('b', '', day(r.date)), ` · ${many(r.deals.length, 'oferta', 'ofertas')}. ${r.note || ''}`)));
+  $('filters').hidden = !items.length;
   $('body').hidden = !runs.length;
   draw();
 };

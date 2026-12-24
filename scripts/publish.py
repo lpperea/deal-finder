@@ -2,8 +2,9 @@
 """Publish search results to the page. Standard library only.
 
     python scripts/publish.py laptops --file day.json   # add one day's results to a search
+    python scripts/publish.py laptops --prune           # remove past results that break the current rules
     python scripts/publish.py --sync                    # create or refresh the page of every search
-    Add --no-push to either to change the local files only.
+    Add --no-push to any to change the local files only.
 
 Each search is defined in searches/<id>.json (see README.md) and gets its own page,
 <id>/index.html. day.json holds:
@@ -158,6 +159,24 @@ def add_day(sid: str, file: Path) -> str:
     return f"{sid} {when}: {len(deals)} deals"
 
 
+def prune(sid: str) -> str:
+    """Remove the past results that the search's current rules would reject. Days and notes stay."""
+    search, path, removed = load_search(sid), DATA / f"{sid}.json", 0
+    runs = read(path)["runs"]
+    for run in runs:
+        keep = []
+        for deal in run["deals"]:
+            try:
+                clean(deal, search)
+                keep.append(deal)
+            except Invalid as e:
+                removed += 1
+                print(f"Removed {run['date']} {deal['name']}: {e}")
+        run["deals"] = keep
+    write(path, {"runs": runs})
+    return f"{sid}: {removed} past results removed"
+
+
 def build_pages() -> list:
     """Write one page per search, plus the main page that links to them."""
     page = Template((ASSETS / "search.html").read_text(encoding="utf-8"))
@@ -189,15 +208,16 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Publish search results to the page")
     p.add_argument("search", nargs="?", help="search id: the name of a file in searches/")
     p.add_argument("--file", type=Path, help="one day's results")
+    p.add_argument("--prune", action="store_true", help="remove past results that break the search's current rules")
     p.add_argument("--sync", action="store_true", help="create or refresh the pages, no new results")
     p.add_argument("--no-push", action="store_true", help="change the local files only")
     a = p.parse_args()
-    if a.sync == bool(a.search) or bool(a.search) != bool(a.file):
-        p.error("use either: SEARCH --file day.json, or --sync")
+    if a.sync == bool(a.search) or bool(a.search) != (bool(a.file) != a.prune) or (a.file and a.prune):
+        p.error("use one of: SEARCH --file day.json, SEARCH --prune, or --sync")
     try:
         if not a.no_push:
             git("pull", "--rebase", "--autostash", "--quiet")
-        done = add_day(a.search, a.file) if a.search else "searches"
+        done = prune(a.search) if a.prune else add_day(a.search, a.file) if a.search else "searches"
         ids = build_pages()
         if a.sync:
             done = f"pages: {', '.join(ids)}"

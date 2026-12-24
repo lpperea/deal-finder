@@ -43,6 +43,12 @@ the address: `/<id>/`):
 
 Then run `python scripts/publish.py --sync` to create and publish its page.
 
+## Change the rules of a search
+
+Edit `searches/<id>.json`, then run `python scripts/publish.py <id> --prune` to
+remove the past results that no longer qualify, including those without a newly
+required spec. Git history keeps them.
+
 ## Daily run
 
 A Claude desktop scheduled task (`telegram-laptop-deals`) runs the searches named
