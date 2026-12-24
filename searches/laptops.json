@@ -1,7 +1,7 @@
 {
   "title": "Portátiles",
   "headline": "Portátiles por 500 € o menos",
-  "subtitle": "Procesador con 9.000 puntos PassMark o más, 16 GB de RAM, SSD de 256 GB o más, teclado español o inglés y Windows 11 o sin sistema.",
+  "subtitle": "Procesador con 9.000 puntos PassMark o más, 16 GB de RAM, SSD de 256 GB o más, pantalla Full HD o mejor, teclado español o inglés y Windows 11 o sin sistema.",
   "max_price": 500,
   "stores": {
     "PcComponentes": "pccomponentes.com",
@@ -19,6 +19,7 @@
     "Windows 11, or no operating system (FreeDOS / sin sistema operativo)",
     "500 € or less, VAT included",
     "Spanish or English (UK or US) keyboard. The listing must state the layout (Back Market shows it in the product name, for example QWERTY - Español); QWERTY alone is not enough, since Portuguese, Italian and others are QWERTY too. Leave out the listing if the layout is not shown. The price must be the one for that keyboard",
+    "Full HD screen (1920x1080) or better. The listing must state the resolution of that exact unit: many of these models were also sold with 1366x768 (HD) screens, which do not qualify. Leave out the listing if the resolution is not shown",
     "New, or refurbished with a warranty",
     "PcComponentes: only items sold by PcComponentes itself, no marketplace sellers"
   ],
@@ -29,6 +30,7 @@
     {"key": "ssd_gb", "label": "SSD", "unit": "GB", "min": 256},
     {"key": "keyboard", "label": "Teclado", "required": true, "options": ["Español", "Inglés"]},
     {"key": "screen", "label": "Pantalla"},
+    {"key": "resolution", "label": "Resolución", "required": true, "options": ["Full HD (1920x1080)", "Full HD+ (1920x1200)", "Superior a Full HD"]},
     {"key": "os", "label": "Sistema", "required": true}
   ]
 }
