@@ -2,8 +2,161 @@
  "runs": [
   {
    "date": "2026-12-24",
-   "note": "En El Corte Inglés no había portátiles nuevos con 16 GB por 400 € o menos. Amazon.es no se pudo revisar.",
-   "deals": []
+   "note": "PcComponentes y El Corte Inglés no tenían ninguno que cumpliera todo por 500 € o menos (en PcComponentes, los modelos válidos vendidos por la propia tienda estaban agotados). Amazon.es no se pudo revisar.",
+   "deals": [
+    {
+     "name": "Lenovo ThinkPad T14s G2 (AMD)",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "Recosi d.o.o.",
+     "url": "https://www.backmarket.es/es-es/p/lenovo-thinkpad-t14s-g2-14-ryzen-5-pro-23-ghz-ssd-512-gb-16gb-qwerty-espanol/a6e7232a-f265-4e6e-85c7-19510172e55e?l=11",
+     "specs": {
+      "cpu": "AMD Ryzen 5 PRO 5650U",
+      "cpu_mark": 13800,
+      "ram_gb": 16,
+      "ssd_gb": 512,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 485.0
+    },
+    {
+     "name": "Lenovo ThinkPad T14 G2 (AMD)",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "Recosi d.o.o.",
+     "url": "https://www.backmarket.es/es-es/p/lenovo-thinkpad-t14-g2-14-21-ghz-ssd-256-gb-16gb-qwerty-espanol/96fba09a-c18f-497d-b176-17a69f8030c9?l=11",
+     "specs": {
+      "cpu": "AMD Ryzen 5 PRO 5650U",
+      "cpu_mark": 13800,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 447.0
+    },
+    {
+     "name": "HP EliteBook 845 G7",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "Cycletronic",
+     "url": "https://www.backmarket.es/es-es/p/hp-elitebook-845-g7-14-ryzen-5-pro-21-ghz-ssd-256-gb-16gb-teclado-espanol/5fa7fdf1-7e6d-4c96-a016-be9eae86a1de?l=11",
+     "specs": {
+      "cpu": "AMD Ryzen 5 PRO 4650U",
+      "cpu_mark": 11900,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 437.0
+    },
+    {
+     "name": "HP EliteBook 830 G8",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "Cycletronic",
+     "url": "https://www.backmarket.es/es-es/p/hp-elitebook-830-g8-13-core-i5-1145g7-26ghz-ghz-ssd-256-gb-16gb-teclado-espanol/0be46d31-a57f-4c40-b6e6-4e1b6f792eb5?l=11",
+     "specs": {
+      "cpu": "Intel Core i5-1145G7",
+      "cpu_mark": 9150,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "13\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 389.0
+    },
+    {
+     "name": "Dell Latitude 5420 (Core i5)",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "ECOPC",
+     "url": "https://www.backmarket.es/es-es/p/dell-latitude-5420-14-core-i5-26-ghz-ssd-256-gb-16gb-qwerty-espanol/fc3a9320-3b69-4c2d-bebf-19115bec32ce?l=12",
+     "specs": {
+      "cpu": "Intel Core i5-1145G7",
+      "cpu_mark": 9150,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 352.99
+    },
+    {
+     "name": "Dell Latitude 7420",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "ECOPC",
+     "url": "https://www.backmarket.es/es-es/p/dell-latitude-7420-14-ghz-ssd-256-gb-16gb-qwerty-espanol/788da455-fa2c-457a-87a4-5c6c28406fe5?l=12",
+     "specs": {
+      "cpu": "Intel Core i7-1185G7",
+      "cpu_mark": 9830,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 401.99
+    },
+    {
+     "name": "Dell Latitude 5420 (Core i7)",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "Garantía legal",
+     "store": "MediaMarkt",
+     "seller": "EstaComoNuevo (marketplace)",
+     "url": "https://www.mediamarkt.es/es/product/_portatil-dell-latitude-5420-14-full-hd-intel-core-i7-1185g7-4-nucleos-8-hilos-hasta-48-ghz-12-mb-de-cache-16-gb-ram-256-gb-ssd-irisr-x-windows-11-pro-idioma-del-teclado-es-gris-191825103.html",
+     "specs": {
+      "cpu": "Intel Core i7-1185G7",
+      "cpu_mark": 9830,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11 Pro"
+     },
+     "price": 449.0
+    },
+    {
+     "name": "Lenovo ThinkPad L14 Gen 3",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "Insis d.o.o.",
+     "url": "https://www.backmarket.es/es-es/p/lenovo-thinkpad-l14-gen-3-14-core-i5-13-ghz-ssd-256-gb-16gb-qwerty-espanol/17d6f619-045a-46ba-b14d-2c523ec5cf01?l=11",
+     "specs": {
+      "cpu": "Intel Core i5-1235U",
+      "cpu_mark": 12400,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 499.0
+    }
+   ]
   },
   {
    "date": "2026-12-23",
