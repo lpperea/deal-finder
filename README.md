@@ -39,7 +39,8 @@ the address: `/<id>/`):
 - `requirements`: what the daily task must check, in plain words.
 - `fields`: the specs shown for each product. With `unit`, `min` or `max` the
   value is a number, and `min`/`max` are enforced. Add `"required": true` to a
-  text field that must always be there.
+  text field that must always be there, and `"options": ["A", "B"]` to accept
+  only those exact texts.
 
 Then run `python scripts/publish.py --sync` to create and publish its page.
 

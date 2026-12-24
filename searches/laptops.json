@@ -1,8 +1,8 @@
 {
   "title": "Portátiles",
-  "headline": "Portátiles por 400 € o menos",
-  "subtitle": "Procesador con 9.000 puntos PassMark o más, 16 GB de RAM, SSD de 256 GB o más y Windows 11 o sin sistema.",
-  "max_price": 400,
+  "headline": "Portátiles por 500 € o menos",
+  "subtitle": "Procesador con 9.000 puntos PassMark o más, 16 GB de RAM, SSD de 256 GB o más, teclado español o inglés y Windows 11 o sin sistema.",
+  "max_price": 500,
   "stores": {
     "PcComponentes": "pccomponentes.com",
     "MediaMarkt": "mediamarkt.es",
@@ -17,7 +17,8 @@
     "16 GB of RAM or more",
     "SSD of 256 GB or more",
     "Windows 11, or no operating system (FreeDOS / sin sistema operativo)",
-    "400 € or less, VAT included",
+    "500 € or less, VAT included",
+    "Spanish or English (UK or US) keyboard. The listing must state the layout (Back Market shows it in the product name, for example QWERTY - Español); QWERTY alone is not enough, since Portuguese, Italian and others are QWERTY too. Leave out the listing if the layout is not shown. The price must be the one for that keyboard",
     "New, or refurbished with a warranty",
     "PcComponentes: only items sold by PcComponentes itself, no marketplace sellers"
   ],
@@ -26,6 +27,7 @@
     {"key": "cpu_mark", "label": "Puntos PassMark", "min": 9000},
     {"key": "ram_gb", "label": "RAM", "unit": "GB", "min": 16},
     {"key": "ssd_gb", "label": "SSD", "unit": "GB", "min": 256},
+    {"key": "keyboard", "label": "Teclado", "required": true, "options": ["Español", "Inglés"]},
     {"key": "screen", "label": "Pantalla"},
     {"key": "os", "label": "Sistema", "required": true}
   ]

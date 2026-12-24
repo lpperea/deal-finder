@@ -88,6 +88,8 @@ def load_search(sid: str) -> dict:
             raise Invalid("two fields share a key")
         for f in s["fields"]:
             text(f["label"], f"label of field {f['key']}", required=True)
+            if "options" in f and (not isinstance(f["options"], list) or not f["options"]):
+                raise Invalid(f"options of field {f['key']} must be a list of texts")
     except (KeyError, TypeError, AttributeError) as e:
         raise Invalid(f"{path.name}: missing or wrong {e}") from e
     except Invalid as e:
@@ -117,6 +119,8 @@ def clean_specs(specs, fields: list) -> dict:
             out[key] = value
         else:
             value = text(value, key, f.get("required", False))
+            if value and "options" in f and value not in f["options"]:
+                raise Invalid(f"{key} must be one of: {', '.join(f['options'])}, got {value!r}")
             if value:
                 out[key] = value
     return out
