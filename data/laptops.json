@@ -1,6 +1,164 @@
 {
  "runs": [
   {
+   "date": "2026-12-26",
+   "note": "En PcComponentes no había ninguno válido vendido por la propia tienda (solo de vendedores externos o agotados) y en la búsqueda de El Corte Inglés no apareció ninguno por 500 € o menos. Amazon.es no se pudo revisar.",
+   "deals": [
+    {
+     "name": "HP EliteBook 845 G7",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "Cycletronic",
+     "url": "https://www.backmarket.es/es-es/p/hp-elitebook-845-g7-14-ryzen-5-pro-21-ghz-ssd-256-gb-16gb-teclado-espanol/5fa7fdf1-7e6d-4c96-a016-be9eae86a1de?l=11",
+     "specs": {
+      "cpu": "AMD Ryzen 5 PRO 4650U",
+      "cpu_mark": 11900,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 437.0
+    },
+    {
+     "name": "Dell Latitude 3420",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "ECOPC",
+     "url": "https://www.backmarket.es/es-es/p/dell-latitude-3420-14-core-i5-24-ghz-ssd-256-gb-16gb-qwerty-espanol/117e5519-0587-4c74-8a75-d4b59e3aeeb3?l=12",
+     "specs": {
+      "cpu": "Intel Core i5-1135G7",
+      "cpu_mark": 9300,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 332.99
+    },
+    {
+     "name": "HP ProBook 630 G8",
+     "condition": "Reacondicionado, estado Excelente (batería nueva)",
+     "warranty": "Garantía legal",
+     "store": "MediaMarkt",
+     "seller": "",
+     "url": "https://www.mediamarkt.es/es/product/_reacondicionado-excelente-portatil-hp-probook-630-g8-133-full-hd-intelr-coretm-i5-1135g7-16-gb-ram-256-gb-ssd-irisr-x-windows-11-pro-1676371.html",
+     "specs": {
+      "cpu": "Intel Core i5-1135G7",
+      "cpu_mark": 9300,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "13,3\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11 Pro"
+     },
+     "price": 399.0
+    },
+    {
+     "name": "HP ProBook 640 G8",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "Loxico Informatica",
+     "url": "https://www.backmarket.es/es-es/p/hp-probook-640-g8-14-core-i5-24-ghz-ssd-256-gb-16gb-qwerty-espanol/04943a56-2e93-4e5e-b5c7-1d62c8d27396?l=12",
+     "specs": {
+      "cpu": "Intel Core i5-1135G7",
+      "cpu_mark": 9300,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 364.0
+    },
+    {
+     "name": "HP EliteBook 830 G8",
+     "condition": "Reacondicionado, estado Excelente",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "Cycletronic",
+     "url": "https://www.backmarket.es/es-es/p/hp-elitebook-830-g8-13-core-i5-1145g7-26ghz-ghz-ssd-256-gb-16gb-teclado-espanol/0be46d31-a57f-4c40-b6e6-4e1b6f792eb5?l=10",
+     "specs": {
+      "cpu": "Intel Core i5-1145G7",
+      "cpu_mark": 9150,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "13\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 410.0
+    },
+    {
+     "name": "Dell Latitude 7420",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "ECOPC",
+     "url": "https://www.backmarket.es/es-es/p/dell-latitude-7420-14-ghz-ssd-256-gb-16gb-qwerty-espanol/788da455-fa2c-457a-87a4-5c6c28406fe5?l=12",
+     "specs": {
+      "cpu": "Intel Core i7-1185G7",
+      "cpu_mark": 9830,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 401.99
+    },
+    {
+     "name": "HP EliteBook 835 G7",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "Recosi d.o.o.",
+     "url": "https://www.backmarket.es/es-es/p/hp-elitebook-835-g7-13-21-ghz-ssd-256-gb-16gb-qwerty-espanol/b1801f8a-2577-40b1-a031-9b03fbb722e5?l=11",
+     "specs": {
+      "cpu": "AMD Ryzen 5 PRO 4650U",
+      "cpu_mark": 11900,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "13\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 458.0
+    },
+    {
+     "name": "Lenovo ThinkPad L14 Gen 3",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "Insis d.o.o.",
+     "url": "https://www.backmarket.es/es-es/p/lenovo-thinkpad-l14-gen-3-14-core-i5-13-ghz-ssd-256-gb-16gb-qwerty-espanol/17d6f619-045a-46ba-b14d-2c523ec5cf01?l=11",
+     "specs": {
+      "cpu": "Intel Core i5-1235U",
+      "cpu_mark": 12400,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 499.0
+    }
+   ]
+  },
+  {
    "date": "2026-12-24",
    "note": "PcComponentes y El Corte Inglés no tenían ninguno que cumpliera todo por 500 € o menos (en PcComponentes, los modelos válidos vendidos por la propia tienda estaban agotados). Amazon.es no se pudo revisar.",
    "deals": [
