@@ -1,6 +1,69 @@
 {
  "runs": [
   {
+   "date": "2026-12-30",
+   "note": "En PcComponentes (vendido por la propia tienda) y en la búsqueda de El Corte Inglés no apareció ninguno válido; MediaMarkt y Amazon.es no se pudieron revisar, y Back Market solo en parte. Los precios son de hoy; parte de los datos de las fichas (como la resolución, y el estado del ProBook 445 G7 y del Latitude 5440) se comprobó el 27 de diciembre, y el teclado español del Latitude 5320 es con etiquetas.",
+   "deals": [
+    {
+     "name": "HP ProBook 445 G7",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "",
+     "url": "https://www.backmarket.es/es-es/p/hp-probook-445-g7-14-ryzen-5-23-ghz-ssd-256-gb-16gb-teclado-ingles-uk/dd93c54e-f394-4131-aa72-3dae4969c2f8?l=12",
+     "specs": {
+      "cpu": "AMD Ryzen 5 4500U (serie 4000, 2,3 GHz)",
+      "cpu_mark": 10597,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Inglés",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 264.0
+    },
+    {
+     "name": "Dell Latitude 5440",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "",
+     "url": "https://www.backmarket.es/es-es/p/dell-latitude-5440-14-core-i5-19-ghz-ssd-256-gb-16gb-qwerty-espanol/6a0a247f-f27f-4251-9ffe-5065b589e88a?l=12",
+     "specs": {
+      "cpu": "Intel Core i5-1340P o i5-1350P (13.ª gen., serie P, 1,9 GHz)",
+      "cpu_mark": 18210,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 414.0
+    },
+    {
+     "name": "Dell Latitude 5320",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "ECOPC",
+     "url": "https://www.backmarket.es/es-es/p/dell-latitude-5320-13-core-i5-26-ghz-ssd-256-gb-16gb-qwerty-espanol/b38dd988-c29c-403c-a4e3-7b8db8fd32d6?l=12",
+     "specs": {
+      "cpu": "Intel Core i5-1145G7 (11.ª gen., 2,6 GHz)",
+      "cpu_mark": 9164,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "13\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 412.15
+    }
+   ]
+  },
+  {
    "date": "2026-12-27",
    "note": "En PcComponentes (vendido por la propia tienda) y en la búsqueda de El Corte Inglés no apareció ninguno válido, y Amazon.es no se pudo revisar. En varios equipos de Back Market el modelo exacto de procesador se deduce de la serie y la frecuencia que indica la ficha.",
    "deals": [
