@@ -79,6 +79,13 @@ def load_search(sid: str) -> dict:
         text(s.get("subtitle", ""), "subtitle")
         if not is_number(s["max_price"]) or s["max_price"] <= 0:
             raise Invalid("max_price must be a positive number")
+        if "section" in s:
+            part = s["section"]
+            text(part["title"], "section title", required=True)
+            if part["field"] not in [f["key"] for f in s["fields"]]:
+                raise Invalid("the section's field is not one of the fields")
+            if not is_number(part["min"]) or not is_number(part["max_price"]) or part["max_price"] <= 0:
+                raise Invalid("the section's min and max_price must be numbers")
         if not s["stores"] or not all(re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", d) for d in s["stores"].values()):
             raise Invalid('stores must map names to domains, like "MediaMarkt": "mediamarkt.es"')
         if not s["requirements"]:
@@ -129,9 +136,11 @@ def clean_specs(specs, fields: list) -> dict:
 def clean(deal: dict, search: dict) -> dict:
     out = {k: text(deal.get(k, ""), k, k in REQUIRED) for k in TEXT}
     out["specs"] = clean_specs(deal.get("specs", {}), search["fields"])
-    price = deal.get("price")
-    if not is_number(price) or not 0 < price <= search["max_price"]:
-        raise Invalid(f"price must be a number up to {search['max_price']}, got {price!r}")
+    price, limit, part = deal.get("price"), search["max_price"], search.get("section")
+    if part and out["specs"].get(part["field"], part["min"] - 1) >= part["min"]:
+        limit = part["max_price"]
+    if not is_number(price) or not 0 < price <= limit:
+        raise Invalid(f"price must be a number up to {limit}, got {price!r}")
     out["price"] = price
     domain = search["stores"].get(out["store"])
     if not domain:

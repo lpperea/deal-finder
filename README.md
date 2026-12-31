@@ -40,7 +40,10 @@ the address: `/<id>/`):
 - `fields`: the specs shown for each product. With `unit`, `min` or `max` the
   value is a number, and `min`/`max` are enforced. Add `"required": true` to a
   text field that must always be there, and `"options": ["A", "B"]` to accept
-  only those exact texts.
+  only those exact texts, and `"filter": true` to get a filter for it on the page.
+- `section` (optional): products from some value up get their own section on the
+  page and their own price limit, for example
+  `{"title": "Con 32 GB de RAM", "field": "ram_gb", "min": 32, "max_price": 700}`.
 
 Then run `python scripts/publish.py --sync` to create and publish its page.
 

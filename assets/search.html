@@ -32,7 +32,13 @@
     <label>Ordenar<select id="sort"><option value="price">Precio más bajo</option><option value="date">Más recientes</option></select></label>
   </form>
   <p id="count" class="soft" role="status"></p>
-  <ul id="list"></ul>
+  <section id="special" hidden>
+    <h2 id="special-title"></h2>
+    <p id="none" class="soft">Todavía no hay ninguno que cumpla los requisitos.</p>
+    <ul id="specials" class="cards"></ul>
+  </section>
+  <h2 id="rest" hidden>Resto de resultados</h2>
+  <ul id="list" class="cards"></ul>
 </div></main>
 <section class="band"><div class="in">
   <h2>Notas de cada búsqueda</h2>
