@@ -1,6 +1,11 @@
 {
  "runs": [
   {
+   "date": "2026-12-31",
+   "note": "Hoy no se pudo confirmar ninguna oferta que cumpla todos los requisitos: no apareció ninguna válida en El Corte Inglés, y PcComponentes y MediaMarkt solo se revisaron en parte (en varias fichas no se pudo confirmar el idioma del teclado o el vendedor). Back Market y Amazon.es no se pudieron revisar.",
+   "deals": []
+  },
+  {
    "date": "2026-12-30",
    "note": "En PcComponentes (vendido por la propia tienda) y en la búsqueda de El Corte Inglés no apareció ninguno válido; MediaMarkt y Amazon.es no se pudieron revisar, y Back Market solo en parte. Los precios son de hoy; parte de los datos de las fichas (como la resolución, y el estado del ProBook 445 G7 y del Latitude 5440) se comprobó el 27 de diciembre, y el teclado español del Latitude 5320 es con etiquetas.",
    "deals": [
