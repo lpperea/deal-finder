@@ -1,6 +1,259 @@
 {
  "runs": [
   {
+   "date": "2027-01-01",
+   "note": "En El Corte Inglés y PcComponentes (vendido por la propia tienda) no se encontró ninguno válido en las búsquedas hechas; Amazon.es no se pudo revisar y Back Market solo en parte. En varios equipos de Back Market el modelo exacto de procesador se deduce de la serie y la frecuencia de la ficha, y el teclado puede llevar pegatinas.",
+   "deals": [
+    {
+     "name": "HP ProBook 445 G7",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "PORTATILES OUTLET EUROPA SL",
+     "url": "https://www.backmarket.es/es-es/p/hp-probook-445-g7-14-ryzen-5-23-ghz-ssd-256-gb-16gb-teclado-ingles-uk/dd93c54e-f394-4131-aa72-3dae4969c2f8?l=11",
+     "specs": {
+      "cpu": "AMD Ryzen 5 4500U (serie 4000, 2,3 GHz)",
+      "cpu_mark": 10596,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Inglés",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 292.0
+    },
+    {
+     "name": "HP ProBook 445 G7 (512 GB)",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "PORTATILES OUTLET EUROPA SL",
+     "url": "https://www.backmarket.es/es-es/p/hp-probook-445-g7-14-ryzen-5-23-ghz-ssd-512-gb-16gb-qwerty-ingles/312bb0f1-3009-4676-848b-7be1e42c0b91?l=12",
+     "specs": {
+      "cpu": "AMD Ryzen 5 4500U (serie 4000, 2,3 GHz)",
+      "cpu_mark": 10596,
+      "ram_gb": 16,
+      "ssd_gb": 512,
+      "keyboard": "Inglés",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 310.0
+    },
+    {
+     "name": "HP ProBook 440 G8",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "Loxico Informatica",
+     "url": "https://www.backmarket.es/es-es/p/hp-probook-440-g8-14-24-ghz-ssd-256-gb-16gb-qwerty-espanol/f27ca48b-dc1f-4b38-91b2-6d005b526fee?l=12",
+     "specs": {
+      "cpu": "Intel Core i5-1135G7 (11.ª gen., 2,4 GHz)",
+      "cpu_mark": 9273,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 361.0
+    },
+    {
+     "name": "Dell Latitude 5440",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "SECONDE V",
+     "url": "https://www.backmarket.es/es-es/p/dell-latitude-5440-14-core-i5-19-ghz-ssd-256-gb-16gb-qwerty-espanol/6a0a247f-f27f-4251-9ffe-5065b589e88a?l=12",
+     "specs": {
+      "cpu": "Intel Core i5-1340P o i5-1350P (13.ª gen., serie P, 1,9 GHz)",
+      "cpu_mark": 18210,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 414.0
+    },
+    {
+     "name": "Lenovo ThinkPad E14 Gen 4",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "SECONDE V",
+     "url": "https://www.backmarket.es/es-es/p/lenovo-thinkpad-e14-g4-14-ryzen-5-23-ghz-ssd-256-gb-16gb-qwerty-espanol/e0a9b960-936d-4fdf-abae-df8e6b5e0471?l=12",
+     "specs": {
+      "cpu": "AMD Ryzen 5 5625U (serie 5000, 2,3 GHz)",
+      "cpu_mark": 14268,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 416.0
+    },
+    {
+     "name": "HP EliteBook 845 G8",
+     "condition": "Reacondicionado, estado Excelente",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "KDSHAN RETECH SL",
+     "url": "https://www.backmarket.es/es-es/p/hp-elitebook-845-g8-14-ryzen-5-pro-23-ghz-ssd-256-gb-16gb-qwerty-ingles/9426d01e-d350-47e1-bbea-98efa30d8fa9?l=10",
+     "specs": {
+      "cpu": "AMD Ryzen 5 PRO 5650U",
+      "cpu_mark": 13741,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Inglés",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 416.0
+    },
+    {
+     "name": "HP ProBook 640 G8",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "furbify s.r.o.",
+     "url": "https://www.backmarket.es/es-es/p/hp-probook-640-g8-14-core-i5-24-ghz-ssd-256-gb-16gb-qwerty-espanol/04943a56-2e93-4e5e-b5c7-1d62c8d27396?l=12",
+     "specs": {
+      "cpu": "Intel Core i5-1135G7",
+      "cpu_mark": 9273,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 394.0
+    },
+    {
+     "name": "HP OmniBook 3 16-by0019ns",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "La misma garantía que cualquier otro producto de MediaMarkt",
+     "store": "MediaMarkt",
+     "seller": "",
+     "url": "https://www.mediamarkt.es/es/product/_reacondicionado-seminuevo-muy-bueno-portatil-hp-omnibook-3-16-by0019ns-16-dci-2k-amd-ryzentm-5-40-16gb-ram-512gb-ssd-radeontm-610m-sin-so-1670856.html",
+     "specs": {
+      "cpu": "AMD Ryzen 5 40",
+      "cpu_mark": 9238,
+      "ram_gb": 16,
+      "ssd_gb": 512,
+      "keyboard": "Español",
+      "screen": "16\"",
+      "resolution": "Full HD+ (1920x1200)",
+      "os": "Sin sistema operativo"
+     },
+     "price": 466.65
+    },
+    {
+     "name": "HP ProBook 445 G7 (32 GB)",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "PORTATILES OUTLET EUROPA SL",
+     "url": "https://www.backmarket.es/es-es/p/hp-probook-445-g7-14-ryzen-5-23-ghz-ssd-512-gb-32gb-qwerty-ingles/49d34f31-9ea5-4597-94c1-17e7932c3867?l=12",
+     "specs": {
+      "cpu": "AMD Ryzen 5 4500U (serie 4000, 2,3 GHz)",
+      "cpu_mark": 10596,
+      "ram_gb": 32,
+      "ssd_gb": 512,
+      "keyboard": "Inglés",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 378.0
+    },
+    {
+     "name": "HP ProBook 445 G9 (32 GB)",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "PORTATILES OUTLET EUROPA SL",
+     "url": "https://www.backmarket.es/es-es/p/hp-probook-445-g9-14-ryzen-5-23-ghz-ssd-512-gb-32gb-qwerty-ingles/89fd5513-951d-444c-878b-6ef0211a4fe2?l=12",
+     "specs": {
+      "cpu": "AMD Ryzen 5 5625U (serie 5000, 2,3 GHz)",
+      "cpu_mark": 14268,
+      "ram_gb": 32,
+      "ssd_gb": 512,
+      "keyboard": "Inglés",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 408.0
+    },
+    {
+     "name": "Lenovo ThinkPad T14 Gen 2 (32 GB)",
+     "condition": "Reacondicionado, estado Correcto",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "ECOPC",
+     "url": "https://www.backmarket.es/es-es/p/lenovo-thinkpad-t14-g2-14-core-i5-26-ghz-ssd-256-gb-32gb-qwerty-espanol/dcff345c-ac33-4084-8e22-c31f349cac0b?l=12",
+     "specs": {
+      "cpu": "Intel Core i5-1145G7 (11.ª gen., 2,6 GHz)",
+      "cpu_mark": 9164,
+      "ram_gb": 32,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 555.99
+    },
+    {
+     "name": "HP ZBook Firefly 14 G8 (32 GB)",
+     "condition": "Reacondicionado, estado Muy bueno",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "Insis d.o.o.",
+     "url": "https://www.backmarket.es/es-es/p/hp-zbook-firefly-14-g8-14-core-i5-26-ghz-ssd-256-gb-32gb-qwerty-espanol/bf447ab2-951d-4727-9d5c-dfd55cc05579?l=11",
+     "specs": {
+      "cpu": "Intel Core i5-1145G7 (11.ª gen., 2,6 GHz)",
+      "cpu_mark": 9164,
+      "ram_gb": 32,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 571.0
+    },
+    {
+     "name": "Lenovo ThinkPad L14 Gen 3 (32 GB)",
+     "condition": "Reacondicionado, estado Excelente",
+     "warranty": "24 meses de garantía",
+     "store": "Back Market",
+     "seller": "ReacoMarket.com",
+     "url": "https://www.backmarket.es/es-es/p/lenovo-thinkpad-l14-g3-14-core-i5-13-ghz-ssd-256-gb-32gb-qwerty-espanol/0c5f3a23-1e68-4fde-9653-5c818f46caa7?l=10",
+     "specs": {
+      "cpu": "Intel Core i5-1235U (12.ª gen., 1,3 GHz)",
+      "cpu_mark": 12378,
+      "ram_gb": 32,
+      "ssd_gb": 256,
+      "keyboard": "Español",
+      "screen": "14\"",
+      "resolution": "Full HD (1920x1080)",
+      "os": "Windows 11"
+     },
+     "price": 598.94
+    }
+   ]
+  },
+  {
    "date": "2026-12-31",
    "note": "En MediaMarkt, El Corte Inglés y PcComponentes (vendido por la propia tienda) no se encontró ninguno válido en las búsquedas hechas, y Amazon.es no se pudo revisar. En varios equipos de Back Market el modelo exacto de procesador se deduce de la serie y la frecuencia de la ficha, y el teclado español puede llevar pegatinas.",
    "deals": [
